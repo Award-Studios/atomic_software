@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atomic Software - 1998 Style</title>
+    <style>
+        /* ==========================================
+           RESET Y ESTILOS GLOBALES (Estilo Windows 95)
+           ========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #c0c0c0;  /* Gris plata clásico */
+            color: #000000;
+            font-family: 'MS Sans Serif', 'Tahoma', 'Arial', sans-serif;
+            font-size: 11px;
+            line-height: 1.5;
+            min-height: 100vh;
+            padding: 8px;
+        }
+
+        /* Contenedor principal con borde 3D */
+        .container {
+            max-width: 1024px;
+            margin: 0 auto;
+            background: #dfdfdf;
+            border: 2px solid;
+            border-color: #ffffff #808080 #808080 #ffffff;
+            padding: 12px;
+            box-shadow: 4px 4px 12px rgba(0,0,0,0.3);
+        }
+
+        a {
+            color: #0000aa;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+            color: #ff0000;
+        }
+
+        /* ==========================================
+           HEADER - LOGO + MENÚ (Estilo Win95)
+           ========================================== */
+        .header {
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: #ffffff #808080 #808080 #ffffff;
+            padding: 6px 12px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-small {
+            font-size: 18px;
+            font-weight: bold;
+            color: #000080;
+            letter-spacing: 2px;
+            background: #c0c0c0;
+            padding: 2px 8px;
+            border: 2px solid;
+            border-color: #808080 #ffffff #ffffff #808080;
+            display: inline-block;
+        }
+        .logo-small span {
+            color: #c0c0c0;
+            text-shadow: 1px 1px 0 #000, -1px -1px 0 #000;
+        }
+
+        /* Menú desplegable estilo Win95 */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-btn {
+            background: #c0c0c0;
+            color: #000;
+            font-family: 'MS Sans Serif', sans-serif;
+            font-size: 11px;
+            border: 2px solid;
+            border-color: #ffffff #808080 #808080 #ffffff;
+            padding: 4px 14px;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        .dropdown-btn:active {
+            border-color: #808080 #ffffff #ffffff #808080;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 110%;
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: #ffffff #808080 #808080 #ffffff;
+            min-width: 200px;
+            padding: 4px 0;
+            z-index: 10;
+            box-shadow: 4px 4px 8px rgba(0,0,0,0.4);
+        }
+        .dropdown-content a {
+            display: block;
+            padding: 4px 16px;
+            color: #000;
+            font-size: 11px;
+            border-left: 2px solid transparent;
+            background: #c0c0c0;
+        }
+        .dropdown-content a:hover {
+            background: #000080;
+            color: #ffffff;
+            text-decoration: none;
+        }
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* ==========================================
+           HERO - LOGO GRANDE + TÍTULO
+           ========================================== */
+        .hero {
+            text-align: center;
+            padding: 24px 8px 16px;
+            border-bottom: 2px solid #808080;
+            margin-bottom: 12px;
+            background: #dfdfdf;
+        }
+
+        .logo-big {
+            font-size: 48px;
+            font-weight: bold;
+            color: #000080;
+            letter-spacing: 6px;
+            background: #c0c0c0;
+            padding: 8px 24px;
+            display: inline-block;
+            border: 4px solid;
+            border-color: #ffffff #808080 #808080 #ffffff;
+            margin-bottom: 8px;
+            font-family: 'Times New Roman', serif;
+        }
+
+        .hero h1 {
+            font-size: 26px;
+            font-weight: normal;
+            letter-spacing: 4px;
+            color: #000000;
+            text-transform: uppercase;
+            border-bottom: 1px solid #808080;
+            padding-bottom: 4px;
+            display: inline-block;
+        }
+
+        .hero .subtitle {
+            font-size: 13px;
+            color: #444444;
+            letter-spacing: 1px;
+            margin-top: 4px;
+            font-style: italic;
+        }
+
+        /* ==========================================
+           DESCRIPCIÓN PRINCIPAL
+           ========================================== */
+        .main-description {
+            max-width: 820px;
+            margin: 12px auto 16px;
+            padding: 8px 16px;
+            text-align: center;
+            font-size: 12px;
+            color: #222;
+            background: #d0d0d0;
+            border: 2px solid;
+            border-color: #808080 #ffffff #ffffff #808080;
+        }
+        .main-description strong {
+            color: #000080;
+        }
+
+        /* ==========================================
+           ENLACES INFERIORES (estilo botón)
+           ========================================== */
+        .footer-links {
+            text-align: center;
+            padding: 8px 0 4px;
+            border-top: 2px solid #808080;
+            margin-top: 8px;
+        }
+        .footer-links a {
+            display: inline-block;
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: #ffffff #808080 #808080 #ffffff;
+            padding: 2px 16px;
+            margin: 0 8px;
+            color: #000;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .footer-links a:hover {
+            border-color: #808080 #ffffff #ffffff #808080;
+            background: #d0d0d0;
+            text-decoration: none;
+        }
+
+        /* ==========================================
+           SECCIONES DE CONTENIDO
+           ========================================== */
+        .section {
+            display: none;
+            background: #dfdfdf;
+            padding: 12px 16px;
+            border: 2px solid;
+            border-color: #ffffff #808080 #808080 #ffffff;
+            margin: 12px 0;
+        }
+        .section.active {
+            display: block;
+        }
+
+        .section h2 {
+            font-size: 16px;
+            font-weight: bold;
+            color: #000080;
+            border-bottom: 1px solid #808080;
+            padding-bottom: 4px;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .section h3 {
+            font-size: 13px;
+            font-weight: bold;
+            color: #000;
+            margin: 14px 0 6px;
+            border-left: 6px solid #000080;
+            padding-left: 8px;
+        }
+
+        .section p, .section li {
+            font-size: 11px;
+            color: #000;
+            line-height: 1.6;
+            margin-bottom: 4px;
+        }
+        .section ul {
+            padding-left: 24px;
+            margin: 4px 0 10px;
+        }
+        .section ul li {
+            list-style: square;
+            color: #000;
+        }
+
+        /* Tarjetas de juegos estilo Win95 */
+        .game-card {
+            display: inline-block;
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: #ffffff #808080 #808080 #ffffff;
+            padding: 8px 10px 10px;
+            margin: 4px 8px 12px 0;
+            width: 180px;
+            vertical-align: top;
+            text-align: center;
+        }
+        .game-card .img-placeholder {
+            background: #808080;
+            height: 100px;
+            border: 2px solid;
+            border-color: #808080 #ffffff #ffffff #808080;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 10px;
+            font-weight: bold;
+        }
+        .game-card h4 {
+            color: #000;
+            font-size: 12px;
+            margin: 4px 0 2px;
+            font-weight: bold;
+        }
+        .game-card p {
+            font-size: 10px;
+            color: #222;
+            margin-bottom: 6px;
+        }
+        .game-card .btn-buy {
+            display: inline-block;
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: #ffffff #808080 #808080 #ffffff;
+            padding: 2px 12px;
+            font-size: 10px;
+            color: #000;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        .game-card .btn-buy:hover {
+            border-color: #808080 #ffffff #ffffff #808080;
+            background: #d0d0d0;
+            text-decoration: none;
+        }
+
+        /* Soporte */
+        .support-entry {
+            background: #d0d0d0;
+            border: 2px solid;
+            border-color: #ffffff #808080 #808080 #ffffff;
+            padding: 8px 12px;
+            margin-bottom: 10px;
+        }
+        .support-entry h4 {
+            color: #000080;
+            font-size: 12px;
+            margin-bottom: 2px;
+        }
+        .support-entry .email {
+            color: #0000aa;
+            font-weight: bold;
+        }
+        .support-entry .requirements {
+            font-size: 10px;
+            color: #333;
+            margin-top: 4px;
+            border-top: 1px solid #808080;
+            padding-top: 4px;
+        }
+
+        /* Source code */
+        .source-box {
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: #808080 #ffffff #ffffff #808080;
+            padding: 8px 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            color: #000;
+            overflow-x: auto;
+            margin: 6px 0;
+        }
+
+        /* About */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 6px;
+        }
+        .about-grid .col {
+            background: #d0d0d0;
+            border: 2px solid;
+            border-color: #ffffff #808080 #808080 #ffffff;
+            padding: 10px 14px;
+        }
+
+        /* ==========================================
+           FOOTER PROFESIONAL (estilo Win95)
+           ========================================== */
+        .footer {
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: #ffffff #808080 #808080 #ffffff;
+            padding: 6px 12px;
+            margin-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            font-size: 10px;
+            color: #000;
+        }
+        .footer .footer-left {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .footer .footer-right {
+            text-align: right;
+        }
+        .footer span {
+            color: #000;
+        }
+        .footer a {
+            color: #0000aa;
+        }
+        .footer a:hover {
+            color: #ff0000;
+        }
+
+        /* ==========================================
+           RESPONSIVE
+           ========================================== */
+        @media (max-width: 700px) {
+            .header { flex-direction: column; align-items: stretch; gap: 6px; }
+            .dropdown { align-self: flex-end; }
+            .hero h1 { font-size: 18px; }
+            .logo-big { font-size: 30px; }
+            .about-grid { grid-template-columns: 1fr; }
+            .game-card { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ==========================================
+         HEADER
+         ========================================== -->
+    <div class="header">
+        <div class="logo-small">
+            <span style="color:#000080;">⌨</span> ATOMIC
+        </div>
+
+        <div class="dropdown">
+            <button class="dropdown-btn">▼ MENÚ</button>
+            <div class="dropdown-content">
+                <a href="#" onclick="showSection('home')">🏠 Inicio</a>
+                <a href="#" onclick="showSection('support')">🛠 Soporte Técnico</a>
+                <a href="#" onclick="showSection('games')">🎮 Nuestros Juegos</a>
+                <a href="#" onclick="showSection('source')">📂 Código Fuente</a>
+                <a href="#" onclick="showSection('about')">ℹ Sobre Nosotros</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         HERO (Inicio)
+         ========================================== -->
+    <div id="section-home" class="section active">
+        <div class="hero">
+            <div class="logo-big">⚛ ATOMIC</div>
+            <h1>SOFTWARE</h1>
+            <div class="subtitle">— ENGINEERING THE FUTURE OF RETRO GAMING —</div>
+        </div>
+
+        <div class="main-description">
+            <p>
+                <strong>Atomic Software</strong> es un estudio independiente fundado en 2014.
+                Nuestro motor gráfico está basado en la filosofía de <strong>id Tech</strong>,
+                pero escrito desde cero sin una sola línea de su código.
+                <br><br>
+                Creamos juegos <strong>rápidos, brutales y optimizados</strong> para correr en
+                cualquier hardware. Desde PCs modernas hasta máquinas de principios de los 2000.
+                <br><br>
+                <span style="color:#000080; font-size:11px; letter-spacing:1px;">
+                “Si no corre en una tostadora, no es un juego de Atomic Software.”
+                </span>
+            </p>
+        </div>
+
+        <!-- Enlaces inferiores estilo botón -->
+        <div class="footer-links">
+            <a href="https://youtube.com" target="_blank">▶ YouTube</a>
+            <a href="#" onclick="showSection('about')">⚡ Award Studios</a>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         SECCIÓN: TECHNICAL SUPPORT
+         ========================================== -->
+    <div id="section-support" class="section">
+        <h2>🛠 Soporte Técnico</h2>
+        <p>
+            Contacta con el soporte técnico de <strong>Award Studios</strong>:
+            <br>
+            <span class="email">📧 support.awardstudios@gmail.com</span>
+        </p>
+
+        <h3>Selecciona el juego para ver errores conocidos y soluciones:</h3>
+
+        <div class="support-entry">
+            <h4>🔫 Protocol 2014</h4>
+            <p><strong>Errores conocidos:</strong></p>
+            <ul>
+                <li><strong>Error de texturas:</strong> Actualiza los drivers de tu GPU.</li>
+                <li><strong>Crash al cargar nivel 3:</strong> Reduce la calidad de sombras en opciones.</li>
+                <li><strong>Sonido distorsionado:</strong> Configura la tasa de muestreo a 44100Hz.</li>
+            </ul>
+            <p><strong>Soluciones:</strong> Descarga el parche 1.2 desde la web oficial.</p>
+            <div class="requirements">
+                <strong>Requisitos mínimos:</strong> Windows 7 / 4GB RAM / GPU con OpenGL 3.3 / 2GB espacio.
+            </div>
+        </div>
+
+        <div class="support-entry">
+            <h4>🧟 Zombie Uprising</h4>
+            <p><strong>Errores conocidos:</strong></p>
+            <ul>
+                <li><strong>Los enemigos atraviesan paredes:</strong> Desactiva la sincronización vertical.</li>
+                <li><strong>No se guarda la partida:</strong> Ejecuta el juego como administrador.</li>
+            </ul>
+            <div class="requirements">
+                <strong>Requisitos mínimos:</strong> Windows XP / 2GB RAM / GPU con OpenGL 2.0 / 1GB espacio.
+            </div>
+        </div>
+
+        <div class="support-entry">
+            <h4>🚀 Star Crusader</h4>
+            <p><strong>Errores conocidos:</strong></p>
+            <ul>
+                <li><strong>Pantalla negra al iniciar:</strong> Cambia a modo ventana en el archivo config.ini.</li>
+                <li><strong>FPS inestables:</strong> Reduce la calidad de partículas a "Baja".</li>
+            </ul>
+            <div class="requirements">
+                <strong>Requisitos mínimos:</strong> Windows 10 / 8GB RAM / GPU con Vulkan / 4GB espacio.
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         SECCIÓN: ATOMIC SOFTWARE GAMES
+         ========================================== -->
+    <div id="section-games" class="section">
+        <h2>🎮 Nuestros Juegos</h2>
+        <p style="margin-bottom:10px;">Todos los juegos creados con el motor de Atomic Software.</p>
+
+        <div class="game-card">
+            <div class="img-placeholder">[⚔ Protocol 2014]</div>
+            <h4>Protocol 2014</h4>
+            <p>Shooter retro en un DC devastado.</p>
+            <a href="#" class="btn-buy">Comprar</a>
+        </div>
+
+        <div class="game-card">
+            <div class="img-placeholder">[🧟 Zombie Uprising]</div>
+            <h4>Zombie Uprising</h4>
+            <p>Oleadas de zombis en un hospital.</p>
+            <a href="#" class="btn-buy">Comprar</a>
+        </div>
+
+        <div class="game-card">
+            <div class="img-placeholder">[🚀 Star Crusader]</div>
+            <h4>Star Crusader</h4>
+            <p>Shoot 'em up espacial retro.</p>
+            <a href="#" class="btn-buy">Comprar</a>
+        </div>
+
+        <div class="game-card">
+            <div class="img-placeholder">[🖥️ Dell 4600]</div>
+            <h4>Dell 4600 Sim</h4>
+            <p>Simulador de desarrollo retro.</p>
+            <a href="#" class="btn-buy">Comprar</a>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         SECCIÓN: SOURCE CODE
+         ========================================== -->
+    <div id="section-source" class="section">
+        <h2>📂 Código Fuente</h2>
+        <p>
+            Todo el código fuente del motor de <strong>Atomic Software</strong> está liberado bajo la
+            <strong>Licencia Pública General de GNU (GPL)</strong>.
+        </p>
+
+        <div class="source-box">
+            <p style="margin-bottom:4px;">
+                <span style="color:#000080;">// atomic_engine_v2.1 — Main Loop</span><br>
+                <span style="color:#444;">while</span> (game.running) {<br>
+                &nbsp;&nbsp;&nbsp;process_input();<br>
+                &nbsp;&nbsp;&nbsp;update_physics();<br>
+                &nbsp;&nbsp;&nbsp;render_scene();<br>
+                &nbsp;&nbsp;&nbsp;swap_buffers();<br>
+                }
+            </p>
+        </div>
+
+        <p style="margin-top:8px;">
+            <strong>Eres libre de usar nuestro código, copiarlo, distribuirlo o venderlo,</strong>
+            siempre y cuando liberes tu trabajo bajo la misma licencia GPL.
+        </p>
+
+        <h3>🔧 Herramientas propietarias</h3>
+        <ul>
+            <li><strong>Atomic Editor:</strong> Editor de mapas con soporte para BSP y lightmaps.</li>
+            <li><strong>Atomic Compiler:</strong> Compilador de scripts para el motor.</li>
+            <li><strong>Atomic Toolkit:</strong> Conjunto de utilidades para conversión de assets.</li>
+        </ul>
+
+        <h3>📚 Tutoriales y librerías</h3>
+        <ul>
+            <li><a href="#">Cómo compilar el motor en Windows XP</a></li>
+            <li><a href="#">Guía de optimización para Pentium 4</a></li>
+            <li><a href="#">SDL2 + OpenGL 1.4: Introducción</a></li>
+            <li><a href="#">Gestión de memoria en C++ para juegos retro</a></li>
+        </ul>
+
+        <p style="margin-top:8px;">
+            📦 Descarga el código fuente completo desde nuestro repositorio:
+            <a href="#">github.com/atomicsoftware/atomic-engine</a>
+        </p>
+    </div>
+
+    <!-- ==========================================
+         SECCIÓN: ABOUT US
+         ========================================== -->
+    <div id="section-about" class="section">
+        <h2>ℹ Sobre Nosotros</h2>
+        <div class="about-grid">
+            <div class="col">
+                <h3 style="margin-top:0; border-left-color:#000080;">🏢 Atomic Software</h3>
+                <p>
+                    Fundado en <strong>2014</strong> por un grupo de desarrolladores apasionados por
+                    los juegos retro y la programación de bajo nivel.
+                </p>
+                <p>
+                    Creemos en el software optimizado, el código limpio y la experiencia de juego
+                    pura. Sin microtransacciones, sin DLCs de pago, sin tonterías.
+                </p>
+            </div>
+            <div class="col">
+                <h3 style="margin-top:0; border-left-color:#000080;">⚡ Award Studios</h3>
+                <p>
+                    <strong>Award Studios</strong> es la división de publicación de Atomic Software.
+                    Nos encargamos de distribuir nuestros juegos en plataformas como Steam, itch.io
+                    y GOG.
+                </p>
+                <p>
+                    📧 <a href="mailto:support.awardstudios@gmail.com">support.awardstudios@gmail.com</a>
+                </p>
+                <p style="margin-top:6px; font-size:10px; color:#444;">
+                    “Hecho con ❤️ en una Dell Dimension 4600.”
+                </p>
+            </div>
+        </div>
+
+        <div style="margin-top:12px; background:#d0d0d0; border:2px solid; border-color:#ffffff #808080 #808080 #ffffff; padding:8px 14px;">
+            <h3 style="margin-top:0; border-left-color:#000080;">📜 Filosofía</h3>
+            <p>
+                Atomic Software nace de la convicción de que los videojuegos deben ser
+                <strong>divertidos, accesibles y técnicamente impecables</strong>.
+                Nuestro motor está inspirado en el legendario <strong>id Tech</strong>,
+                pero ha sido escrito completamente desde cero en C++ puro.
+            </p>
+            <p style="margin-top:4px; color:#000080; font-style:italic;">
+                “No necesitas un PC de 3000€ para disfrutar de un buen juego.
+                Solo necesitas una buena idea y un compilador.”
+            </p>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+    <div class="footer">
+        <div class="footer-left">
+            <span>© 2014-2026 Atomic Software</span>
+            <span>|</span>
+            <span>All Rights Reserved</span>
+            <span>|</span>
+            <span><a href="#" onclick="showSection('about')">About</a></span>
+            <span>|</span>
+            <span><a href="#" onclick="showSection('support')">Support</a></span>
+        </div>
+        <div class="footer-right">
+            <span style="letter-spacing:0.5px;">
+                Built with <span style="color:#000080;">⚡</span> on a Dell Dimension 4600
+            </span>
+        </div>
+    </div>
+
+</div>
+
+<!-- ==========================================
+     SCRIPT
+     ========================================== -->
+<script>
+    function showSection(id) {
+        var sections = document.querySelectorAll('.section');
+        sections.forEach(function(s) {
+            s.classList.remove('active');
+        });
+        var target = document.getElementById('section-' + id);
+        if (target) {
+            target.classList.add('active');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('load', function() {
+        var hash = window.location.hash.replace('#', '');
+        if (hash) {
+            showSection(hash);
+        }
+    });
+</script>
+
+</body>
+</html>
